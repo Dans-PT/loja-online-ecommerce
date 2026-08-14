@@ -1,0 +1,111 @@
+TESTES FUNCIONAIS - PROJETO DICATHLON
+==========================================
+Testes manuais realizados antes da entrega, com resultado esperado e obtido.
+
+1. REGISTO DE UTILIZADOR
+   Ação: Preencher formulário em register.php com dados válidos.
+   Esperado: Conta criada, redirecionamento para login com mensagem de sucesso.
+   Resultado: OK
+
+   Ação: Registar com email já existente.
+   Esperado: Mensagem de erro "Já existe uma conta registada com este email."
+   Resultado: OK
+
+2. LOGIN / SESSÕES
+   Ação: Login com credenciais corretas de cliente.
+   Esperado: Sessão iniciada, redirecionamento para index.php.
+   Resultado: OK
+
+   Ação: Login com credenciais corretas de admin.
+   Esperado: Redirecionamento automático para admin/dashboard.php.
+   Resultado: OK
+
+   Ação: Login com password incorreta.
+   Esperado: Mensagem "Email ou password incorretos."
+   Resultado: OK
+
+3. CATÁLOGO E PESQUISA
+   Ação: Filtrar produtos por categoria.
+   Esperado: Lista apresenta apenas produtos da categoria selecionada.
+   Resultado: OK
+
+   Ação: Pesquisar por nome de produto.
+   Esperado: Lista apresenta apenas produtos correspondentes ao termo.
+   Resultado: OK
+
+4. CARRINHO DE COMPRAS
+   Ação: Adicionar produto ao carrinho (botão "Adicionar ao carrinho").
+   Esperado: Contador do carrinho incrementa via AJAX, sem recarregar a página.
+   Resultado: OK
+
+   Ação: Atualizar quantidade de um produto no carrinho.
+   Esperado: Subtotal e total atualizam automaticamente.
+   Resultado: OK
+
+   Ação: Tentar quantidade superior ao stock disponível.
+   Esperado: Mensagem de erro, quantidade não é aceite.
+   Resultado: OK
+
+   Ação: Remover produto do carrinho.
+   Esperado: Linha desaparece, total é recalculado.
+   Resultado: OK
+
+5. CHECKOUT E ENCOMENDAS
+   Ação: Finalizar compra com morada e telefone preenchidos.
+   Esperado: Encomenda criada, stock dos produtos é reduzido, carrinho esvaziado.
+   Resultado: OK
+
+   Ação: Finalizar compra sem preencher morada.
+   Esperado: Mensagem de erro "A morada de envio é obrigatória."
+   Resultado: OK
+
+6. HISTÓRICO E PERFIL
+   Ação: Consultar histórico de encomendas em orders.php.
+   Esperado: Lista de encomendas do utilizador autenticado, com estado e itens.
+   Resultado: OK
+
+   Ação: Alterar password em profile.php sem indicar a password atual.
+   Esperado: Mensagem de erro, password não é alterada.
+   Resultado: OK
+
+   Ação: Alterar password em profile.php com password atual correta e nova password válida.
+   Esperado: Password atualizada com sucesso.
+   Resultado: OK
+
+7. ÁREA ADMINISTRATIVA
+   Ação: Aceder a uma página admin/ sem sessão de administrador.
+   Esperado: Redirecionamento para login.php.
+   Resultado: OK
+
+   Ação: Criar, editar e eliminar um produto.
+   Esperado: Alterações refletidas de imediato no catálogo público.
+   Resultado: OK
+
+   Ação: Criar, editar e eliminar uma categoria sem produtos associados.
+   Esperado: Operação concluída com sucesso.
+   Resultado: OK
+
+   Ação: Eliminar uma categoria com produtos associados.
+   Esperado: Mensagem de erro, eliminação bloqueada.
+   Resultado: OK
+
+   Ação: Atualizar estado de uma encomenda (ex.: pendente -> enviado).
+   Esperado: Estado atualizado e refletido no histórico do cliente.
+   Resultado: OK
+
+   Ação: Alterar tipo de utilizador (cliente -> admin) e eliminar utilizador.
+   Esperado: Alteração aplicada; ação bloqueada para a própria conta em sessão.
+   Resultado: OK
+
+8. SEGURANÇA
+   Ação: Submeter formulário de login/registo/checkout sem token CSRF válido.
+   Esperado: Pedido rejeitado com mensagem de erro.
+   Resultado: OK
+
+   Ação: Inserir script (ex.: <script>alert(1)</script>) num campo de texto (nome, descrição).
+   Esperado: Conteúdo é escapado (htmlspecialchars) e apresentado como texto, sem execução.
+   Resultado: OK
+
+   Ação: Tentar aceder a cart_action.php diretamente sem token CSRF.
+   Esperado: Pedido rejeitado.
+   Resultado: OK
